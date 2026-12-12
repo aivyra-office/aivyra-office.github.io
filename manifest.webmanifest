@@ -1,0 +1,9 @@
+{
+  "name": "HASAN ALAMIN VIRTUAL OFFICE",
+  "short_name": "HASAN ALAMIN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1412",
+  "theme_color": "#101b19",
+  "description": "Where Humans & AI Build the Future."
+}
