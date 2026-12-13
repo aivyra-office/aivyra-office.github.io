@@ -754,10 +754,12 @@ footer span:first-child {
 }
 
 /* LANGUAGE TOGGLE — same row as office name, clear spacing */
-.brand-row{display:flex;align-items:center;gap:18px;padding:4px 2px 38px}
+.brand-row{display:flex;align-items:center;gap:16px;padding:4px 2px 38px}
 .brand-row .brand{padding:0;gap:10px;min-width:0}
 .lang-toggle{margin-left:auto;flex-shrink:0;display:flex;align-items:center;border:1px solid rgba(232,199,102,.55);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
 .lang-toggle button{border:0;background:transparent;color:#cfe0d8;font-size:12px;font-weight:800;padding:7px 10px;cursor:pointer;line-height:1;white-space:nowrap}
 .lang-toggle button.on{background:#e8c766;color:#101b19}
 body.light .lang-toggle button{color:#33544a}
 body.light .lang-toggle button.on{color:#101b19}
+
+@media (max-width:650px){.sidebar{padding:24px 14px}.brand-row{gap:14px}.lang-toggle button{padding:7px 8px}}
