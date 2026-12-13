@@ -50,7 +50,7 @@ button {
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
-  width: 250px;
+  width: 288px;
   padding: 28px 18px;
   background: rgba(11, 20, 38, .97);
   border-right: 1px solid var(--border);
@@ -162,7 +162,7 @@ button {
 /* MAIN */
 
 .main {
-  margin-left: 250px;
+  margin-left: 288px;
   padding: 0 38px 25px;
   max-width: 1800px;
 }
@@ -635,11 +635,11 @@ footer span:first-child {
 
 @media (max-width: 1050px) {
   .sidebar {
-    width: 220px;
+    width: 268px;
   }
 
   .main {
-    margin-left: 220px;
+    margin-left: 268px;
     padding: 0 22px 22px;
   }
 
@@ -656,7 +656,7 @@ footer span:first-child {
 
 @media (max-width: 650px) {
   .sidebar {
-    width: 260px;
+    width: min(302px, 86vw);
     transform: translateX(-100%);
     transition: transform .25s ease;
     box-shadow: 15px 0 40px rgba(0,0,0,.4);
@@ -752,3 +752,12 @@ footer span:first-child {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* LANGUAGE TOGGLE — same row as office name, clear spacing */
+.brand-row{display:flex;align-items:center;gap:18px;padding:4px 2px 38px}
+.brand-row .brand{padding:0;gap:10px;min-width:0}
+.lang-toggle{margin-left:auto;flex-shrink:0;display:flex;align-items:center;border:1px solid rgba(232,199,102,.55);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
+.lang-toggle button{border:0;background:transparent;color:#cfe0d8;font-size:12px;font-weight:800;padding:7px 10px;cursor:pointer;line-height:1;white-space:nowrap}
+.lang-toggle button.on{background:#e8c766;color:#101b19}
+body.light .lang-toggle button{color:#33544a}
+body.light .lang-toggle button.on{color:#101b19}
