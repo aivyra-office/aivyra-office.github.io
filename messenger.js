@@ -19,6 +19,7 @@
     const key=role||'generic';
     if(histories[key]){list.innerHTML=histories[key];list.querySelectorAll('button.msg-chip').forEach(c=>{c.onclick=()=>{c.parentElement.style.display='none';input.value=c.textContent;send();};});}
     else{list.innerHTML='';add(greeting,false);if(!role)list.appendChild(chips);}
+    if(role){list.querySelectorAll('.team-chips').forEach(e=>e.remove());list.appendChild(makeTeamChips());}
     list.scrollTop=list.scrollHeight; input.focus();
   }
   window.openTeamChat=function(role,name,roleTitle){
@@ -45,12 +46,25 @@
   });
   const em=document.createElement('a');em.className='msg-chip';em.href='mailto:hello.hasanalamin@gmail.com';em.textContent='✉ Email us';em.style.cssText='background:transparent;border:1px solid #d4af37;color:#e8c766;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;text-decoration:none';chips.appendChild(em);
   list.appendChild(chips);
-  async function send(){
+  function makeTeamChips(){
+    const bn=document.documentElement.lang==='bn'||localStorage.getItem('aivyra-lang')==='bn';
+    const items=bn?[['তোমার কাজ কী?','তোমার কাজ কী?'],['আজকের কাজ','আজকের কাজ কী?'],['রিপোর্ট দাও','রিপোর্ট দাও']]:[['What is your work?','What is your work?'],['Today\'s work','What is today\'s work?'],['Give report','Give me a report.']];
+    const wrap=document.createElement('div');wrap.className='team-chips';
+    wrap.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:95%';
+    items.forEach(function(pair){
+      const c=document.createElement('button');c.className='msg-chip team-chip';c.textContent=pair[0];
+      c.style.cssText='background:transparent;border:1px solid #d4af37;color:#e8c766;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer';
+      c.onclick=()=>{wrap.style.display='none';input.value=pair[1];send(true);};
+      wrap.appendChild(c);
+    });
+    return wrap;
+  }
+  async function send(skipSave){
     const v=input.value.trim(); if(!v) return;
     chips.style.display='none';
     add(v,true); input.value='';
     let savedNote='';
-    if(currentRole){
+    if(currentRole&&!skipSave){
       let sess=null; try{sess=JSON.parse(sessionStorage.getItem('aivyra-session')||'null');}catch(e){}
       if(sess&&sess.access_token){
         const owners={sara:'Ms Sara (ED)',nora:'Ms Nora (CEO)',araf:'Mr Araf',jara:'Ms Zara',anveer:'Mr Anveer'};
