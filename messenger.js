@@ -22,7 +22,7 @@
     list.scrollTop=list.scrollHeight; input.focus();
   }
   window.openTeamChat=function(role,name,roleTitle){
-    openChat(role,name,roleTitle,'Hello Sir, I am '+name+', '+roleTitle+' at AIVYRA Virtual Office. Please tell me the work, I will understand and advise. (I can talk and advise here; Ms Sara implements the actual work.)');
+    openChat(role,name,roleTitle,'Hello Sir, I am '+name+', '+roleTitle+' at AIVYRA Virtual Office. Please tell me the work, I will understand and advise. (If you are logged in, your assigned work is saved to my Project Board pending list; Ms Sara implements the actual work.)');
   };
   window.openOfficeChat=function(){openChat(null,'AIVYRA AI','','আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।');};
   function fmt(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}
@@ -49,11 +49,23 @@
     const v=input.value.trim(); if(!v) return;
     chips.style.display='none';
     add(v,true); input.value='';
+    let savedNote='';
+    if(currentRole){
+      let sess=null; try{sess=JSON.parse(sessionStorage.getItem('aivyra-session')||'null');}catch(e){}
+      if(sess&&sess.access_token){
+        const owners={sara:'Ms Sara (ED)',nora:'Ms Nora (CEO)',araf:'Mr Araf',jara:'Ms Zara',anveer:'Mr Anveer'};
+        try{
+          const tr=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_tasks',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer '+sess.access_token,'Prefer':'return=representation'},body:JSON.stringify({title:v.slice(0,300),owner:owners[currentRole]||currentName,status:'Planned'})});
+          if(tr.ok){savedNote='✅ Saved to Project Board under '+currentName+' (pending).'; if(window.aivyraReloadBoard)window.aivyraReloadBoard();}
+          else savedNote='⚠️ Could not save to Project Board. Please check login.';
+        }catch(e){savedNote='⚠️ Could not save to Project Board.';}
+      } else savedNote='🔒 Log in first — then assigned work will be saved to the Project Board.';
+    }
     add('...',false);
     try{
       const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:v,role:currentRole}:{message:v})});
       const data=await r.json();
-      list.lastChild.innerHTML=fmt(data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।');if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
+      list.lastChild.innerHTML=fmt((data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।')+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
     }catch(e){ list.lastChild.textContent='দুঃখিত, সংযোগে সমস্যা হচ্ছে।'; }
     list.scrollTop=list.scrollHeight;
   }

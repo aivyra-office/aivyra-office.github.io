@@ -208,6 +208,7 @@
     const search=$('meetingSearch');
     if(search) search.addEventListener('input',renderMeetings);
   }
+  window.aivyraReloadBoard=loadAll;
   wireAuth(); updateAuthBtn();
   loadAll();
 })();
