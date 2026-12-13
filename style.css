@@ -763,3 +763,7 @@ body.light .lang-toggle button{color:#33544a}
 body.light .lang-toggle button.on{color:#101b19}
 
 @media (max-width:650px){.sidebar{padding:24px 14px}.brand-row{gap:14px}.lang-toggle button{padding:7px 8px}}
+
+/* Bengali conjuncts must not be split by tracking */
+html[lang="bn"] body,
+html[lang="bn"] body *{letter-spacing:0!important}
