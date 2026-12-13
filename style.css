@@ -786,3 +786,13 @@ html[lang="bn"] body *{letter-spacing:0!important}
 .md-name-alamin{color:#1db954}
 body.light .md-name-hasan{color:#9a7414}
 body.light .md-name-alamin{color:#0b6b4f}
+
+/* MD card title: golden, readable in dark + light */
+.md-title{font-size:20px;font-weight:700;margin:6px 0 0;font-style:normal;color:#e8c766}
+body.light .md-title{color:#8a6d1f}
+
+/* AI chat floating logo: same rotating golden ring as header/MD logos */
+.aivyra-chat-fab{overflow:visible}
+.aivyra-chat-fab::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 130deg,#e8c766 200deg,#fff3b3 235deg,#e8c766 270deg,transparent 330deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:header-logo-ring 4s linear infinite;pointer-events:none}
+.aivyra-chat-fab::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(232,199,102,.45);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.aivyra-chat-fab::before{animation:none}}

@@ -5,7 +5,7 @@
     'WORKSPACE':'ওয়ার্কস্পেস','Command Center':'কমান্ড সেন্টার','Departments':'বিভাগসমূহ',
     'Team':'টিম','Desks':'ডেস্কসমূহ','Projects & Tasks':'প্রজেক্ট ও কাজ','Meeting Room':'মিটিং রুম',
     'Main Website':'মূল ওয়েবসাইট','Login':'লগইন','Logout':'লগআউট','AIVYRA Workspace':'AIVYRA ওয়ার্কস্পেস',
-    'Managing director':'ব্যবস্থাপনা পরিচালক',
+    'Managing Director':'ব্যবস্থাপনা পরিচালক',
     'ACTIVE PROJECTS':'সক্রিয় প্রজেক্ট','AIVYRA + main website':'AIVYRA + মূল ওয়েবসাইট',
     'TEAM MEMBERS':'টিম সদস্য','Team positions':'টিমের পদ','OPEN TASKS':'খোলা কাজ',
     'Live Project Board':'লাইভ প্রজেক্ট বোর্ড','COMPLETED':'সম্পন্ন','Completed and verified':'সম্পন্ন ও যাচাই করা',

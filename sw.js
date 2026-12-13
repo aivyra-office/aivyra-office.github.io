@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ha-virtual-office-v3';
+const CACHE_NAME = 'ha-virtual-office-v4';
 const APP_FILES = [
   './',
   './index.html',
