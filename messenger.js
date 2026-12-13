@@ -22,9 +22,27 @@
     if(role){list.querySelectorAll('.team-chips').forEach(e=>e.remove());list.appendChild(makeTeamChips());}
     list.scrollTop=list.scrollHeight; input.focus();
   }
+  function isLoggedIn(){try{const sess=JSON.parse(sessionStorage.getItem('aivyra-session')||'null');return !!(sess&&sess.access_token);}catch(e){return false;}}
+  function requireLogin(){
+    box.style.display='none';
+    const panel=document.getElementById('loginPanel');
+    if(panel){panel.style.display='flex';const em=document.getElementById('loginEmail');if(em)em.focus();}
+  }
+  function updateTeamHints(){
+    const logged=isLoggedIn();
+    document.querySelectorAll('.profile-card[data-chat-role] .profile-hint').forEach(function(h){
+      if(!h.dataset.name){const m=h.textContent.match(/Message (.+?)\s*▸/)||h.textContent.match(/(Ms Sara|Ms Nora|Mr Araf|Ms Zara|Mr Anveer)/);if(m)h.dataset.name=m[1];}
+      const name=h.dataset.name||'';
+      const bn=document.documentElement.lang==='bn'||localStorage.getItem('aivyra-lang')==='bn';
+      h.textContent=logged?('💬 Message '+name+' ▸'):(bn?'🔒 লগইন করে মেসেজ করুন':'🔒 Login to message '+name);
+    });
+    if(currentRole&&!logged&&box.style.display!=='none'){box.style.display='none';currentRole=null;currentName='AIVYRA AI';title.textContent='AIVYRA AI';}
+  }
   window.openTeamChat=function(role,name,roleTitle){
-    openChat(role,name,roleTitle,'Hello Sir, I am '+name+', '+roleTitle+' at AIVYRA Virtual Office. Please tell me the work, I will understand and advise. (If you are logged in, your assigned work is saved to my Project Board pending list; Ms Sara implements the actual work.)');
+    if(!isLoggedIn()){requireLogin();return;}
+    openChat(role,name,roleTitle,'Hello Sir, I am '+name+', '+roleTitle+' at AIVYRA Virtual Office. Please tell me the work, I will understand and advise. (Your assigned work is saved to my Project Board pending list; Ms Sara implements the actual work.)');
   };
+  setInterval(updateTeamHints,1000); updateTeamHints();
   window.openOfficeChat=function(){openChat(null,'AIVYRA AI','','আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।');};
   function fmt(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}
   function add(text,me){
@@ -60,6 +78,7 @@
     return wrap;
   }
   async function send(skipSave){
+    if(currentRole&&!isLoggedIn()){requireLogin();return;}
     const v=input.value.trim(); if(!v) return;
     chips.style.display='none';
     add(v,true); input.value='';
@@ -86,6 +105,6 @@
   box.querySelector('#msgSend').onclick=send;
   input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
   box.querySelector('#msgClose').onclick=()=>{box.style.display='none';};
-  btn.onclick=()=>{box.style.display=box.style.display==='none'?'flex':'none';};
+  btn.onclick=()=>{if(currentRole&&!isLoggedIn()){currentRole=null;currentName='AIVYRA AI';title.textContent='AIVYRA AI';input.placeholder='Write a message...';}box.style.display=box.style.display==='none'?'flex':'none';};
   if(!sessionStorage.getItem('aivyra-welcomed')){sessionStorage.setItem('aivyra-welcomed','1');setTimeout(()=>{box.style.display='flex';const w=document.querySelector('.welcome');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});},1200);}
 })();
