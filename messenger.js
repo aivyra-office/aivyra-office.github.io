@@ -40,7 +40,7 @@
   }
   window.openTeamChat=function(role,name,roleTitle){
     if(!isLoggedIn()){requireLogin();return;}
-    openChat(role,name,roleTitle,'Hello Sir, I am '+name+', '+roleTitle+' at AIVYRA Virtual Office. Please tell me the work, I will understand and advise. (Your assigned work is saved to my Project Board pending list; Ms Sara implements the actual work.)');
+    openChat(role,name,roleTitle,'Hello MD Sir, I am '+name+'.');
   };
   setInterval(updateTeamHints,1000); updateTeamHints();
   window.openOfficeChat=function(){openChat(null,'AIVYRA AI','','আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।');};
@@ -96,9 +96,9 @@
     }
     add('...',false);
     try{
-      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:v,role:currentRole}:{message:v})});
+      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:'[Instruction: You are '+currentName+' at AIVYRA. The logged-in user is Mr Hasan Alamin, our MD Sir and owner. Ms Sara is ED. You know MD Sir and Ms Sara. Address him as MD Sir. Reply in his language, ONE short line only, max 20 words. If he says hi/hello, only greet back. No lists, no long or random answer.] '+v,role:currentRole}:{message:v})});
       const data=await r.json();
-      list.lastChild.innerHTML=fmt((data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।')+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
+      let replyText=data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।';if(currentRole){replyText=replyText.split('\n')[0].slice(0,220);}list.lastChild.innerHTML=fmt(replyText+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
     }catch(e){ list.lastChild.textContent='দুঃখিত, সংযোগে সমস্যা হচ্ছে।'; }
     list.scrollTop=list.scrollHeight;
   }
