@@ -5,9 +5,26 @@
   btn.style.cssText='position:fixed;right:16px;bottom:16px;z-index:999;background:transparent;border:0;border-radius:50%;padding:0;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer';
   const box=document.createElement('div');box.className='aivyra-chat-box';const st=document.createElement('style');st.textContent='body.light .aivyra-chat-box{background:#ffffff!important;color:#12211b!important;border-color:rgba(11,107,79,.35)!important}body.light .aivyra-chat-box .msg-ai{background:#eef3f0!important;color:#12211b!important}body.light .aivyra-chat-box #msgInput{background:#ffffff!important;color:#12211b!important;border-color:rgba(11,107,79,.4)!important}body.light .aivyra-chat-box .msg-chip{color:#8a6d1f!important}';document.head.appendChild(st);
   box.style.cssText='position:fixed;right:16px;bottom:70px;z-index:999;width:min(340px,92vw);height:min(430px,calc(100dvh - 90px));background:#0f1c2e;color:#e8f2ff;border:1px solid rgba(255,255,255,.15);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)';
-  box.innerHTML='<div style="padding:12px 14px;background:#0b6b4f;font-weight:800">AIVYRA AI<button id="msgClose" style="float:right;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1">✕</button></div><div id="msgList" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:8px;padding:10px"><input id="msgInput" placeholder="Write a message..." style="flex:1;min-width:0;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#13263d;color:#fff;padding:10px"><button id="msgSend" style="background:#d4af37;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer">Send</button></div>';
+  box.innerHTML='<div style="padding:12px 14px;background:#0b6b4f;font-weight:800"><span id="msgTitle">AIVYRA AI</span><button id="msgClose" style="float:right;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1">✕</button></div><div id="msgList" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:8px;padding:10px"><input id="msgInput" placeholder="Write a message..." style="flex:1;min-width:0;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#13263d;color:#fff;padding:10px"><button id="msgSend" style="background:#d4af37;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer">Send</button></div>';
   document.body.appendChild(btn); document.body.appendChild(box);
-  const list=box.querySelector('#msgList'), input=box.querySelector('#msgInput');
+  const list=box.querySelector('#msgList'), input=box.querySelector('#msgInput'), title=box.querySelector('#msgTitle');
+  let currentRole=null, currentName='AIVYRA AI';
+  const histories={};
+  function saveHistory(){histories[currentRole||'generic']=list.innerHTML;}
+  function openChat(role,name,roleTitle,greeting){
+    saveHistory(); currentRole=role; currentName=name;
+    title.textContent=role?(name+' — '+roleTitle):'AIVYRA AI';
+    input.placeholder=role?('Write to '+name+'...'):'Write a message...';
+    box.style.display='flex';
+    const key=role||'generic';
+    if(histories[key]){list.innerHTML=histories[key];list.querySelectorAll('button.msg-chip').forEach(c=>{c.onclick=()=>{c.parentElement.style.display='none';input.value=c.textContent;send();};});}
+    else{list.innerHTML='';add(greeting,false);if(!role)list.appendChild(chips);}
+    list.scrollTop=list.scrollHeight; input.focus();
+  }
+  window.openTeamChat=function(role,name,roleTitle){
+    openChat(role,name,roleTitle,'Hello Sir, I am '+name+', '+roleTitle+' at AIVYRA Virtual Office. Please tell me the work, I will understand and advise. (I can talk and advise here; Ms Sara implements the actual work.)');
+  };
+  window.openOfficeChat=function(){openChat(null,'AIVYRA AI','','আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।');};
   function fmt(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}
   function add(text,me){
     const d=document.createElement('div');
@@ -34,9 +51,9 @@
     add(v,true); input.value='';
     add('...',false);
     try{
-      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v})});
+      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:v,role:currentRole}:{message:v})});
       const data=await r.json();
-      list.lastChild.innerHTML=fmt(data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।');fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
+      list.lastChild.innerHTML=fmt(data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।');if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
     }catch(e){ list.lastChild.textContent='দুঃখিত, সংযোগে সমস্যা হচ্ছে।'; }
     list.scrollTop=list.scrollHeight;
   }
