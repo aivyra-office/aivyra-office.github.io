@@ -767,3 +767,11 @@ body.light .lang-toggle button.on{color:#101b19}
 /* Bengali conjuncts must not be split by tracking */
 html[lang="bn"] body,
 html[lang="bn"] body *{letter-spacing:0!important}
+
+/* Header corner logo: rotating golden ring */
+.topbar .header-logo{position:relative;overflow:visible;flex-shrink:0}
+.topbar .header-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.topbar .header-logo::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 130deg,#e8c766 200deg,#fff3b3 235deg,#e8c766 270deg,transparent 330deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:header-logo-ring 4s linear infinite;pointer-events:none}
+.topbar .header-logo::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(232,199,102,.45);pointer-events:none}
+@keyframes header-logo-ring{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.topbar .header-logo::before{animation:none}}
