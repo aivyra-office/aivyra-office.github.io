@@ -775,3 +775,14 @@ html[lang="bn"] body *{letter-spacing:0!important}
 .topbar .header-logo::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(232,199,102,.45);pointer-events:none}
 @keyframes header-logo-ring{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.topbar .header-logo::before{animation:none}}
+
+/* MD card logo: rotating golden ring + two-colour name */
+.md-logo-ring{position:relative;display:inline-grid;place-items:center;width:52px;height:52px;flex-shrink:0}
+.md-logo-ring img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
+.md-logo-ring::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 130deg,#e8c766 200deg,#fff3b3 235deg,#e8c766 270deg,transparent 330deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:header-logo-ring 4s linear infinite;pointer-events:none}
+.md-logo-ring::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(232,199,102,.45);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.md-logo-ring::before{animation:none}}
+.md-name-hasan{color:#e8c766}
+.md-name-alamin{color:#1db954}
+body.light .md-name-hasan{color:#9a7414}
+body.light .md-name-alamin{color:#0b6b4f}
