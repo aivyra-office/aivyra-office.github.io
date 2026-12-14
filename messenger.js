@@ -88,8 +88,18 @@
     if(/[?？]\s*$/.test(t)&&!/(করে দাও|বানিয়ে দাও|বানিয়ে দাও|ঠিক করে দাও)/.test(t)) return false;
     return work.test(t);
   }
+  function fixSpelling(t){return t.replace(/হ্যা(?![ঁং])/g,'হ্যাঁ').replace(/মহোদয়/g,'মহোদয়').replace(/বুঝতেছি/g,'বুঝতে পারছি').replace(/ঠিকাছে/g,'ঠিক আছে');}
+  function qatarNow(){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}catch(e){return '';}}
+  function cleanGenericReply(text,userText){
+    let t=fixSpelling(String(text||'').trim());
+    const userSalam=/(আসসালামু|সালাম|assalamu|salam)/i.test(userText);
+    if(!userSalam) t=t.replace(/^(ওয়ালাইকুমুস সালাম|ওয়ালাইকুমুস সালাম|ওয়ালাইকুম আসসালাম|আসসালামু আলাইকুম)[,،!।\s]*/,'').trim();
+    const parts=t.replace(/Mr\./g,'Mr').match(/[^।.!?]+[।.!?]+/g);
+    if(parts&&parts.length>2) t=parts.slice(0,2).join(' ').trim().replace(/\bMr Hasan/g,'Mr. Hasan');
+    return t||'দুঃখিত, আবার বলুন।';
+  }
   function cleanTeamReply(text,userText){
-    let t=String(text||'').split('\n')[0].trim();
+    let t=fixSpelling(String(text||'').split('\n')[0].trim());
     t=t.replace(/MD Sir,?\s*Mr\.?\s*Hasan Alamin মহোদয়/g,'Mr. Hasan Alamin মহোদয়');
     t=t.replace(/MD\s+Mr\.?\s*Hasan Alamin মহোদয়/g,'Mr. Hasan Alamin মহোদয়');
     t=t.replace(/Mr Hasan Alamin মহোদয়/g,'Mr. Hasan Alamin মহোদয়');
@@ -125,9 +135,13 @@
     }
     add('...',false);
     try{
-      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:'[Instruction for ALL team members: You are '+currentName+' at AIVYRA. The logged-in user is Mr. Hasan Alamin মহোদয়, our MD Sir and owner. Ms Sara is ED. You know MD Sir and Ms Sara. Address him only as MD Sir, or in Bengali exactly Mr. Hasan Alamin মহোদয় — never MD Mr. Hasan Alamin মহোদয়. Reply in his language, ONE short line/sentence only, max 20 words. NEVER give salam first; reply to salam only if he gave salam first. If he says goodbye, good night, or go to sleep, only say good night/bye in one line — do NOT ask how are you and do NOT start a new greeting. If he says hi/hello, only greet back. No lists, no long or random answer.] '+v,role:currentRole}:{message:v})});
+      const hist=Array.from(list.querySelectorAll('.msg-me,.msg-ai')).slice(-7,-1).map(e=>(e.className==='msg-me'?'MD: ':'You: ')+e.textContent.trim()).join(' | ');
+      const now=qatarNow(); const hour=parseInt(now)||12; const isDay=hour>=5&&hour<19;
+      const common=' Answer ONLY what was asked, in his language, correct Bengali spelling (হ্যাঁ not হ্যা). Short: 1-2 sentences max, no lecture, no list, never repeat the same point or add unrelated lines. Use conversation history to answer follow-ups sensibly; never reply just হ্যাঁ to a what/why question. Current Qatar time '+now+' ('+(isDay?'daytime':'night')+'): greeting must match time — never say শুভ রাত্রি/good night in daytime; if he says rest in daytime, just acknowledge rest. NEVER give salam first; reply to salam only if he gave salam first. After goodbye, only say bye, no new greeting or how-are-you. History: '+hist+' Latest: ';
+      const instr=currentRole?('[Instruction: You are '+currentName+' ('+currentRole+') at AIVYRA. Logged-in user is Mr. Hasan Alamin মহোদয়, MD Sir and owner; Ms Sara is ED; know your own role and Ms Sara. Address him only as MD Sir, or Bengali exactly Mr. Hasan Alamin মহোদয়. ONE sentence, max 20 words.'+common+v):('[Instruction: You are AIVYRA messenger AI. Owner is Mr. Hasan Alamin মহোদয় (MD Sir), Ms Sara is ED.'+common+v+']');
+      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:instr,role:currentRole}:{message:instr})});
       const data=await r.json();
-      let replyText=data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।';if(currentRole){replyText=cleanTeamReply(replyText,v).slice(0,220);}list.lastChild.innerHTML=fmt(replyText+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
+      let replyText=data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।';replyText=currentRole?cleanTeamReply(replyText,v).slice(0,220):cleanGenericReply(replyText,v).slice(0,400);list.lastChild.innerHTML=fmt(replyText+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
     }catch(e){ list.lastChild.textContent='দুঃখিত, সংযোগে সমস্যা হচ্ছে।'; }
     list.scrollTop=list.scrollHeight;
   }
