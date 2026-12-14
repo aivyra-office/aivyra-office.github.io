@@ -88,10 +88,10 @@
     if(/[?？]\s*$/.test(t)&&!/(করে দাও|বানিয়ে দাও|বানিয়ে দাও|ঠিক করে দাও)/.test(t)) return false;
     return work.test(t);
   }
-  function fixSpelling(t){return t.replace(/হ্যা(?![ঁং])/g,'হ্যাঁ').replace(/মহোদয়/g,'মহোদয়').replace(/বুঝতেছি/g,'বুঝতে পারছি').replace(/ঠিকাছে/g,'ঠিক আছে');}
+  function fixSpelling(t){return t.replace(/হ্যা(?![ঁং])/g,'হ্যাঁ').replace(/মহোদয়/g,'মহোদয়').replace(/বুঝতেছি/g,'বুঝতে পারছি').replace(/ঠিকাছে/g,'ঠিক আছে').replace(/জ্বي/g,'জি').replace(/MD Mr\. Hasan Alamin মহোদয়/g,'Mr. Hasan Alamin মহোদয়');}
   function qatarNow(){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}catch(e){return '';}}
   function cleanGenericReply(text,userText){
-    let t=fixSpelling(String(text||'').trim());
+    let t=fixSpelling(String(text||'').split('\n').filter(l=>!/^\s*[*\-•]/.test(l)).join(' ').replace(/\*\*/g,'').trim());
     const userSalam=/(আসসালামু|সালাম|assalamu|salam)/i.test(userText);
     if(!userSalam) t=t.replace(/^(ওয়ালাইকুমুস সালাম|ওয়ালাইকুমুস সালাম|ওয়ালাইকুম আসসালাম|আসসালামু আলাইকুম)[,،!।\s]*/,'').trim();
     const parts=t.replace(/Mr\./g,'Mr').match(/[^।.!?]+[।.!?]+/g);
