@@ -4,17 +4,26 @@
   btn.innerHTML='<img src="data:image/webp;base64,UklGRnIEAABXRUJQVlA4IGYEAAAQFwCdASqAAIAAPpFInUqlpKKhpxko0LASCWUA1lE9/y4NWFCsbkZ6xLDrVa/GoSWX9d4xt+/1T7BI6pJgENWoqQJ4gJeL9e+phqK11uyv+/eXKF1ULFYUDP4ZBNNft9CMqMJHNMKUte49iEIYjzN7l+E47H2KCl5sv6jzRdhRFXhlqh0Xjhdy5DU8df1cqDZfPMDkkqaSmEOcLtbCesdyeVclqTP13AqeelRYG+rqOc2ckCune8qWqdzip0aKPDSgAP75vf8/J6IL/x7/hOByLZL+4hzWc1Ed1J4ZaPjn9OXjaMR9bqIsvqHrtpmXZ+LqPOOO8vfgGvlmY6KrgoxvdpqoLMPBEPVThNu2L+A1vDOTanxWAhzLV+8gOaV0ppP0PA8nklodHgr6fkPSqzPSAMCujfT4J7XtuzeL2FORf5GXC+60g1FOskmYAfrx8IMAwOx2Xw85krKuZ6AE7VCO+9q9GBCX1WmpXy0kIjXRq0wXQ9tvkqrxcAFuN/tJgRDhSyI/VWGHdoFd6ScdhProB2LPoRlKbe6TCxHJ2aMEPpfFMhNpQsh/0O+mJN4XHHob8+nOPhqB9Jem5tR1M9bqc/eqfbiFImnhBD6sBMz7Eek3ZdeEQWaKOd8dpHTCiIGB60ZmVRcjohmbLDERMQA6WOzKbI3tfMgzVQDKZhoBvO6KuREv2o01vuw8u3HslEN4FwI0F2CTaVCVeJKpFMXD3hNAkR9XxwABt3D9pkaImtNv5vGrFszrQ/S2zCvz9oweRWkL9YgBE4Rt6IxrBiIDNYXwmx3R9gDBzw+7Ne5PYvYIKz9OZa68oVuQA39fRYXpe7a44YT5pY5SlHYNHUMqI//LTbfJnHmHtgqiHjBWiPGLMo6Q3vW+2B7TPErzmcH9gFfFlXfs8DbYIdRmRzXqgKvMRDAw9c7LWhNb7G4IWaL5MpfIz6GM0JP5o19nUNx3Rm/WNDGVFnFJ+LkMgVTRA/A5VUgiNdsRqgIyYQ8qQeO2KY79EzXkO5LgOlgdQlo1Y+xTgl9qA/dLVR4XTN5GoDr6dsGiKCFf7N5V38S6evJLCd07GMFzxLQa5dmQ8+/MXuO5DsSGpO7fagKvNVpdmylA+HPEFIIiF4zJtWV48SlJQWs2W3EsiyNGEXA0z72xNbx6rai1IAEhn2B3fjmqeZuzutK3ptOn0JK5EuAp/1+DmqyrTwA6HTFnQxw4MslLCdQQihNgYXag5gTElRmQAcv22gdHyB+/c52bciZkxoqlsk/7yYMkBf4a1XrPEzMvAOO1EzMr93hpKtDWMsSyYfDSFhQYjdNeypoWGFKdVIBs/VUTrLranh2r7ZAZkXl4m2xXQHEfPZKHi7YdF2rRPm+Y6vFe3DrzatCAWb7ADymYb+MJ5GYXQMe3yjc7Uf5PrdAY/W4iFcN5Mwl/eqhf9XBpdUwJkzQT6FvriQZBSyRCw2QkttbR5uIenVeAiuclYo5fzUybuDuCSC+ALB3HY44QSAAA" alt="AIVYRA" style="width:44px;height:44px;border-radius:50%;display:block">';
   btn.style.cssText='position:fixed;right:16px;bottom:16px;z-index:999;background:transparent;border:0;border-radius:50%;padding:0;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer';
   const box=document.createElement('div');box.className='aivyra-chat-box';const st=document.createElement('style');st.textContent='body.light .aivyra-chat-box{background:#ffffff!important;color:#12211b!important;border-color:rgba(11,107,79,.35)!important}body.light .aivyra-chat-box .msg-ai{background:#eef3f0!important;color:#12211b!important}body.light .aivyra-chat-box #msgInput{background:#ffffff!important;color:#12211b!important;border-color:rgba(11,107,79,.4)!important}body.light .aivyra-chat-box .msg-chip{color:#8a6d1f!important}';document.head.appendChild(st);
-  box.style.cssText='position:fixed;right:16px;bottom:70px;z-index:999;width:min(340px,92vw);height:min(430px,calc(100dvh - 90px));background:#0f1c2e;color:#e8f2ff;border:1px solid rgba(255,255,255,.15);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)';
+  box.style.cssText='position:fixed;right:12px;bottom:76px;z-index:999;width:min(320px,calc(100vw - 24px));height:min(360px,52dvh);background:#0f1c2e;color:#e8f2ff;border:1px solid rgba(255,255,255,.15);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)';
   box.innerHTML='<div style="padding:12px 14px;background:#0b6b4f;font-weight:800"><span id="msgTitle">AIVYRA AI</span><button id="msgClose" style="float:right;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1">✕</button></div><div id="msgList" style="flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:8px;padding:10px"><input id="msgInput" placeholder="Write a message..." style="flex:1;min-width:0;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#13263d;color:#fff;padding:10px"><button id="msgSend" style="background:#d4af37;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer">Send</button></div>';
   document.body.appendChild(btn); document.body.appendChild(box);
   const list=box.querySelector('#msgList'), input=box.querySelector('#msgInput'), title=box.querySelector('#msgTitle');
+  function isBn(){return document.documentElement.lang==='bn'||localStorage.getItem('aivyra-lang')==='bn';}
+  function applyChatLang(){
+    const bn=isBn();
+    input.placeholder=currentRole?(bn?(' '+currentName+'-কে লিখুন...').trim():('Write to '+currentName+'...')):(bn?'বার্তা লিখুন...':'Write a message...');
+    const sendBtn=box.querySelector('#msgSend'); if(sendBtn) sendBtn.textContent=bn?'পাঠান':'Send';
+    document.querySelectorAll('.msg-chip[data-en]').forEach(c=>{c.textContent=bn?c.dataset.bn:c.dataset.en;});
+  }
+  let lastLang=isBn()?'bn':'en';
+  setInterval(()=>{const l=isBn()?'bn':'en'; if(l!==lastLang){lastLang=l; applyChatLang();}},600);
   let currentRole=null, currentName='AIVYRA AI';
   const histories={};
   function saveHistory(){histories[currentRole||'generic']=list.innerHTML;}
   function openChat(role,name,roleTitle,greeting){
     saveHistory(); currentRole=role; currentName=name;
     title.textContent=role?(name+' — '+roleTitle):'AIVYRA AI';
-    input.placeholder=role?('Write to '+name+'...'):'Write a message...';
+    applyChatLang();
     box.style.display='flex';
     const key=role||'generic';
     if(histories[key]){list.innerHTML=histories[key];list.querySelectorAll('button.msg-chip').forEach(c=>{c.onclick=()=>{c.parentElement.style.display='none';input.value=c.textContent;send();};});}
@@ -55,15 +64,16 @@
   add('আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।',false);
   const chips=document.createElement('div');
   chips.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:95%';
-  ['ওয়েবসাইট বানাতে চাই','অ্যাপ্লিকেশন বানাতে চাই','AI অ্যাসিস্ট্যান্ট চাই','আপনারা কী কী কাজ করেন?'].forEach(t=>{
-    const c=document.createElement('button');c.className='msg-chip';
-    c.textContent=t;
+  [['I want a website','ওয়েবসাইট বানাতে চাই'],['I want an application','অ্যাপ্লিকেশন বানাতে চাই'],['I want an AI assistant','AI অ্যাসিস্ট্যান্ট চাই'],['What services do you offer?','আপনারা কী কী কাজ করেন?']].forEach(pair=>{
+    const t=pair[1];
+    const c=document.createElement('button');c.className='msg-chip';c.dataset.en=pair[0];c.dataset.bn=pair[1];
+    c.textContent=isBn()?pair[1]:pair[0];
     c.style.cssText='background:transparent;border:1px solid #d4af37;color:#e8c766;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer';
     c.onclick=()=>{chips.style.display='none';input.value=t;send();};
     chips.appendChild(c);
   });
   const em=document.createElement('a');em.className='msg-chip';em.href='mailto:hello.hasanalamin@gmail.com';em.textContent='✉ Email us';em.style.cssText='background:transparent;border:1px solid #d4af37;color:#e8c766;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;text-decoration:none';chips.appendChild(em);
-  list.appendChild(chips);
+  list.appendChild(chips); applyChatLang();
   function makeTeamChips(){
     const bn=document.documentElement.lang==='bn'||localStorage.getItem('aivyra-lang')==='bn';
     const items=bn?[['তোমার কাজ কী?','তোমার কাজ কী?'],['আজকের কাজ','আজকের কাজ কী?'],['রিপোর্ট দাও','রিপোর্ট দাও']]:[['What is your work?','What is your work?'],['Today\'s work','What is today\'s work?'],['Give report','Give me a report.']];
