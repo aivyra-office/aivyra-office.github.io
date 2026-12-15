@@ -76,7 +76,7 @@
   list.appendChild(chips); applyChatLang();
   function makeTeamChips(){
     const bn=document.documentElement.lang==='bn'||localStorage.getItem('aivyra-lang')==='bn';
-    const items=bn?[['তোমার কাজ কী?','তোমার কাজ কী?'],['আজকের কাজ','আজকের কাজ কী?'],['রিপোর্ট দাও','রিপোর্ট দাও']]:[['What is your work?','What is your work?'],['Today\'s work','What is today\'s work?'],['Give report','Give me a report.']];
+    const items=bn?[['তোমার কাজ কী?','তোমার কাজ কী?'],['আমার বাকি কাজ','আমার বাকি কাজ'],['বোর্ড রিপোর্ট','বোর্ড রিপোর্ট'],['রিপোর্ট দাও','রিপোর্ট দাও']]:[['What is your work?','What is your work?'],['My pending work','My pending work'],['Board report','Board report'],['Give report','Give me a report.']];
     const wrap=document.createElement('div');wrap.className='team-chips';
     wrap.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:95%';
     items.forEach(function(pair){
@@ -98,7 +98,7 @@
     if(/[?？]\s*$/.test(t)&&!/(করে দাও|বানিয়ে দাও|বানিয়ে দাও|ঠিক করে দাও)/.test(t)) return false;
     return work.test(t);
   }
-  function fixSpelling(t){return t.replace(/হ্যা(?![ঁং])/g,'হ্যাঁ').replace(/মহোদয়/g,'মহোদয়').replace(/বুঝতেছি/g,'বুঝতে পারছি').replace(/ঠিকাছে/g,'ঠিক আছে').replace(/জ্বي/g,'জি').replace(/MD Mr\. Hasan Alamin মহোদয়/g,'Mr. Hasan Alamin মহোদয়');}
+  function fixSpelling(t){return t.replace(/হ্যা(?![ঁং])/g,'হ্যাঁ').replace(/কি বুঝতে পারছেন/g,'কী বুঝতে পারছেন').replace(/উওর/g,'উত্তর').replace(/দায়িত্ব/g,'দায়িত্ব').replace(/সাক্ষাৎকার/g,'সাক্ষাৎ').replace(/মহোদয়/g,'মহোদয়').replace(/বুঝতেছি/g,'বুঝতে পারছি').replace(/ঠিকাছে/g,'ঠিক আছে').replace(/জ্বي/g,'জি').replace(/MD Mr\. Hasan Alamin মহোদয়/g,'Mr. Hasan Alamin মহোদয়');}
   function qatarNow(){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}catch(e){return '';}}
   function cleanGenericReply(text,userText){
     let t=fixSpelling(String(text||'').split('\n').filter(l=>!/^\s*[*\-•]/.test(l)).join(' ').replace(/\*\*/g,'').trim());
@@ -126,11 +126,73 @@
     if(t) t=t.charAt(0).toUpperCase()+t.slice(1);
     return t||'ঠিক আছে, MD Sir।';
   }
+
+  const TEAM={sara:{name:'Ms Sara',title:'Executive Director (ED)',owner:'Ms Sara (ED)',duty:'অফিস পরিচালনা ও MD Sir-এর নির্দেশ বাস্তবায়ন'},nora:{name:'Ms Nora',title:'Chief Executive Officer (CEO)',owner:'Ms Nora (CEO)',duty:'টিমের কাজের তদারকি ও প্রজেক্ট এগিয়ে নেওয়া'},araf:{name:'Mr Araf',title:'Project Manager',owner:'Mr Araf',duty:'প্রজেক্ট পরিকল্পনা ও কাজের অগ্রগতি দেখা'},jara:{name:'Ms Zara',title:'UI/UX Designer',owner:'Ms Zara',duty:'ওয়েবসাইট ও অ্যাপের ডিজাইন'},anveer:{name:'Mr Anveer',title:'Full-Stack Developer',owner:'Mr Anveer',duty:'ওয়েবসাইট, অ্যাপ ও ডেটাবেস তৈরি'}};
+  const RATES='Basic Website BDT 15,000 / QAR 450 / USD 125 থেকে, Business Website BDT 30,000 / QAR 900 / USD 250 থেকে, Dashboard/Web App BDT 60,000 / QAR 1,800 / USD 500 থেকে, AI Chatbot BDT 25,000 / QAR 750 / USD 210 থেকে, Monthly Maintenance BDT 5,000 / QAR 150 / USD 40। চূড়ান্ত দাম প্রজেক্ট অনুযায়ী Mr. Hasan Alamin মহোদয় নিশ্চিত করবেন।';
+  function sess(){try{return JSON.parse(sessionStorage.getItem('aivyra-session')||'null');}catch(e){return null;}}
+  async function sb(path,method,body,auth){
+    const ss=sess(); const key='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
+    const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/'+path,{method:method||'GET',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+((auth&&ss&&ss.access_token)||key),'Prefer':'return=representation'},body:body?JSON.stringify(body):undefined});
+    if(!r.ok) throw new Error('save failed');
+    return r.status===204?null:r.json().catch(()=>null);
+  }
+  async function boardTool(kind){
+    const tasks=await sb('aivyra_tasks?select=*&order=id.asc','GET',null,true);
+    const me=TEAM[currentRole];
+    if(kind==='mine'){
+      const mine=tasks.filter(t=>t.status!=='Done'&&(t.owner===me.owner||t.owner===me.name));
+      return mine.length?('MD Sir, আমার বাকি কাজ '+mine.length+'টি: '+mine.slice(0,3).map(t=>t.title).join('; ')+(mine.length>3?'। আরও আছে।':'।')):'MD Sir, আমার কোনো বাকি কাজ নেই।';
+    }
+    const open=tasks.filter(t=>t.status!=='Done').length, done=tasks.filter(t=>t.status==='Done').length;
+    return 'MD Sir, বোর্ডে বাকি কাজ '+open+'টি, সম্পন্ন '+done+'টি।';
+  }
+  function localReply(v){
+    const t=v.trim(), low=t.toLowerCase(), bn=/[\u0980-\u09FF]/.test(t);
+    if(/(আসসালামু|assalamu)/i.test(t)&&t.length<40) return bn?'ওয়ালাইকুমুস সালাম, MD Sir।':'Wa alaikumus salam, MD Sir.';
+    if(/(শুভ রাত্রি|good ?night|বিদায়|বিদায়|আল্লাহ হাফেজ|goodbye)/i.test(t)) return bn?'শুভ রাত্রি, MD Sir।':'Good night, MD Sir.';
+    if(currentRole){
+      const me=TEAM[currentRole];
+      if(/(তুমি কে|আপনি কে|তোমার নাম|your name|who are you|তোমার পদ|your (post|role|title))/i.test(t)) return bn?('MD Sir, আমি '+me.name+', '+me.title+'।'):('MD Sir, I am '+me.name+', '+me.title+'.');
+      if(/(আমি কে|who am i|আমাকে চিন|চেনো|recogn)/i.test(t)) return bn?'আপনি Mr. Hasan Alamin মহোদয়, আমাদের MD Sir।':'You are Mr. Hasan Alamin, our MD Sir.';
+      if(/(ms sara|মিস সারা).*(কে|পদ|who|role)|সারা.*(এডি|ed)/i.test(t)) return 'Ms Sara আমাদের Executive Director (ED), MD Sir।';
+      if(/(তোমার কাজ কী|তোমার কাজ কি|what is your work|your duty|দায়িত্ব কী)/i.test(t)) return 'MD Sir, আমার দায়িত্ব '+me.duty+'।';
+      if(/(রেট|দাম|price|rate|cost)/i.test(t)) return RATES;
+    } else {
+      if(/(রেট|দাম|price|rate|cost|কত টাকা)/i.test(t)) return RATES;
+      if(/(টিম|team|কে কে|কর্মী)/i.test(t)) return 'আমাদের টিম: Ms Sara (ED), Ms Nora (CEO), Mr Araf (Project Manager), Ms Zara (UI/UX Designer), Mr Anveer (Full-Stack Developer)।';
+      if(/(মালিক|owner|md কে|who is.*md)/i.test(t)) return 'AIVYRA-র মালিক ও MD হলেন Mr. Hasan Alamin মহোদয়, আর Ms Sara হলেন ED।';
+      if(/(সার্ভিস|service|কী কী কাজ|কি কি কাজ|what.*offer)/i.test(t)) return 'আমরা ওয়েবসাইট, অ্যাপ্লিকেশন ও পারসোনাল বা অফিসিয়াল AI অ্যাসিস্ট্যান্ট বানাই। কোনটা লাগবে বলুন, রেট জানিয়ে দিচ্ছি।';
+    }
+    return null;
+  }
   async function send(skipSave){
     if(currentRole&&!isLoggedIn()){requireLogin();return;}
     const v=input.value.trim(); if(!v) return;
     chips.style.display='none';
     add(v,true); input.value='';
+    // Free authenticated tools + deterministic replies (no AI cost, no internal change by visitors)
+    try{
+      if(currentRole&&/^(আমার বাকি কাজ|my pending work)$/i.test(v.trim())){add(await boardTool('mine'),false);return;}
+      if(currentRole&&/^(বোর্ড রিপোর্ট|board report|রিপোর্ট দাও|give me a report\.?)$/i.test(v.trim())){add(await boardTool('report'),false);return;}
+      const noteM=currentRole&&v.match(/^(?:নোট|note)\s*[:：]\s*(.+)$/i);
+      if(noteM){await sb('aivyra_notes','POST',{text:TEAM[currentRole].name+': '+noteM[1].slice(0,500)},true);add('✅ নোট সেভ হয়েছে, MD Sir।',false);if(window.aivyraReloadBoard)window.aivyraReloadBoard();return;}
+      const decM=currentRole&&v.match(/^(?:সিদ্ধান্ত|decision)\s*[:：]\s*(.+)$/i);
+      if(decM){await sb('aivyra_decisions','POST',{text:decM[1].slice(0,500)},true);add('✅ সিদ্ধান্ত সেভ হয়েছে, MD Sir।',false);if(window.aivyraReloadBoard)window.aivyraReloadBoard();return;}
+      const doneM=currentRole&&v.match(/^(?:সম্পন্ন|done)\s*[:：]\s*(.+)$/i);
+      if(doneM){
+        const tasks=await sb('aivyra_tasks?select=*&order=id.asc','GET',null,true);const me=TEAM[currentRole];
+        const hit=tasks.find(t=>t.status!=='Done'&&(t.owner===me.owner||t.owner===me.name)&&t.title.toLowerCase().includes(doneM[1].trim().toLowerCase()));
+        if(!hit){add('MD Sir, এই নামে আমার বাকি কাজ পাইনি।',false);return;}
+        await sb('aivyra_tasks?id=eq.'+hit.id,'PATCH',{status:'Done'},true);add('✅ সম্পন্ন হিসেবে সেভ হয়েছে, MD Sir।',false);if(window.aivyraReloadBoard)window.aivyraReloadBoard();return;
+      }
+      if(!currentRole&&/(সাক্ষাৎ|মিটিং|meeting|appointment)/i.test(v)){
+        const hasTime=/(\d|সকাল|দুপুর|বিকেল|সন্ধ্যা|রাত|am|pm)/i.test(v);
+        const reply=hasTime?'ধন্যবাদ। আপনার নাম, কাজের বিষয় ও পছন্দের তারিখ-সময় পেয়েছি; অফিস সময় সকাল ১০টা–রাত ৮টা (কাতার)। তথ্য Mr. Hasan Alamin মহোদয়ের কাছে পাঠানো হয়েছে, সাক্ষাৎ তাঁর অনুমোদনের পরই নিশ্চিত হবে।':'সাক্ষাতের জন্য আপনার নাম, কাজের বিষয় ও পছন্দের তারিখ-সময় লিখুন। অফিস সময় সকাল ১০টা–রাত ৮টা (কাতার), ব্যক্তিগত নম্বর দেওয়া হয় না।';
+        add(reply,false);sb('aivyra_messages','POST',{message:'[Meeting request] '+v,reply:reply},false).catch(()=>{});return;
+      }
+      const local=localReply(v);
+      if(local){add(local,false);if(!currentRole)sb('aivyra_messages','POST',{message:v,reply:local},false).catch(()=>{});return;}
+    }catch(e){add('দুঃখিত, টুলটা এখন কাজ করছে না। লগইন আছে কিনা দেখুন।',false);return;}
     let savedNote='';
     if(currentRole&&!skipSave&&isWorkAssignment(v)){
       let sess=null; try{sess=JSON.parse(sessionStorage.getItem('aivyra-session')||'null');}catch(e){}
@@ -148,7 +210,7 @@
       const hist=Array.from(list.querySelectorAll('.msg-me,.msg-ai')).slice(-7,-1).map(e=>(e.className==='msg-me'?'MD: ':'You: ')+e.textContent.trim()).join(' | ');
       const now=qatarNow(); const hour=parseInt(now)||12; const isDay=hour>=5&&hour<19;
       const common=' Answer ONLY what was asked, in his language, correct Bengali spelling (হ্যাঁ not হ্যা). Short: 1-2 sentences max, no lecture, no list, never repeat the same point or add unrelated lines. Use conversation history to answer follow-ups sensibly; never reply just হ্যাঁ to a what/why question. Current Qatar time '+now+' ('+(isDay?'daytime':'night')+'): greeting must match time — never say শুভ রাত্রি/good night in daytime; if he says rest in daytime, just acknowledge rest. NEVER give salam first; reply to salam only if he gave salam first. After goodbye, only say bye, no new greeting or how-are-you. History: '+hist+' Latest: ';
-      const instr=currentRole?('[Instruction: You are '+currentName+' ('+currentRole+') at AIVYRA. Logged-in user is Mr. Hasan Alamin মহোদয়, MD Sir and owner; Ms Sara is ED; know your own role and Ms Sara. Address him only as MD Sir, or Bengali exactly Mr. Hasan Alamin মহোদয়. ONE sentence, max 20 words.'+common+v):('[Instruction: You are AIVYRA messenger AI. Owner is Mr. Hasan Alamin মহোদয় (MD Sir), Ms Sara is ED.'+common+v+']');
+      const instr=currentRole?('[Instruction: You are '+TEAM[currentRole].name+', '+TEAM[currentRole].title+' at AIVYRA. Your duty: '+TEAM[currentRole].duty+'. Team: Ms Sara ED, Ms Nora CEO, Mr Araf Project Manager, Ms Zara UI/UX Designer, Mr Anveer Full-Stack Developer. Rates if asked: '+RATES+' Meeting rules: name+purpose+date/time within 10am-8pm Qatar, never personal number, MD approval only. Logged-in user is Mr. Hasan Alamin মহোদয়, MD Sir and owner; Ms Sara is ED; know your own role and Ms Sara. Address him only as MD Sir, or Bengali exactly Mr. Hasan Alamin মহোদয়. ONE sentence, max 20 words.'+common+v):('[Instruction: You are AIVYRA messenger AI. Owner is Mr. Hasan Alamin মহোদয় (MD Sir), Ms Sara is ED.'+common+v+']');
       const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:instr,role:currentRole}:{message:instr})});
       const data=await r.json();
       let replyText=data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।';replyText=currentRole?cleanTeamReply(replyText,v).slice(0,220):cleanGenericReply(replyText,v).slice(0,400);list.lastChild.innerHTML=fmt(replyText+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
