@@ -1,0 +1,30 @@
+# AIVYRA Virtual Office
+
+> AIVYRA Virtual Office is an AI-powered virtual office led by Mr Hasan Alamin (MD). It builds websites, web applications and personal or official AI assistants. Visitors can explore the office and chat with the public AIVYRA AI without logging in; internal board, notes, decisions and team messaging are login-only.
+
+## Key facts
+- Website: https://aivyra-office.github.io/
+- Managing Director: Mr Hasan Alamin (MD)
+- Executive Director: Ms Sara
+- CEO: Ms Nora
+- Project Manager: Mr Araf
+- UI/UX Designer: Ms Zara
+- Full-Stack Developer: Mr Anveer
+- Office hours: 10am-8pm Qatar time, daily
+- Contact email: hello.hasanalamin@gmail.com
+- Main website: https://hasanalamin7.github.io/
+
+## Services and starting rates
+- Basic Website: from BDT 15,000 / QAR 450 / USD 125
+- Business Website: from BDT 30,000 / QAR 900 / USD 250
+- Dashboard / Web App: from BDT 60,000 / QAR 1,800 / USD 500
+- AI Chatbot: from BDT 25,000 / QAR 750 / USD 210
+- Monthly Maintenance: BDT 5,000 / QAR 150 / USD 40
+- Final price depends on the project and is confirmed by the MD.
+
+## How to order or meet
+Chat with the AIVYRA AI on the website or email hello.hasanalamin@gmail.com. For a meeting, give your name, purpose and preferred date/time within office hours. A meeting is confirmed only after MD approval; personal phone numbers are not shared.
+
+## Pages
+- [AIVYRA Virtual Office](https://aivyra-office.github.io/): office, team, services, rates and FAQ
+- [Hasan Alamin main website](https://hasanalamin7.github.io/): writings and personal site
