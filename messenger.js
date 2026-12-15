@@ -24,7 +24,7 @@
     saveHistory(); currentRole=role; currentName=name;
     title.textContent=role?(name+' — '+roleTitle):'AIVYRA AI';
     applyChatLang();
-    box.style.display='flex';
+    box.style.display='flex';btn.style.display='none';
     const key=role||'generic';
     if(histories[key]){list.innerHTML=histories[key];list.querySelectorAll('button.msg-chip').forEach(c=>{c.onclick=()=>{c.parentElement.style.display='none';input.value=c.textContent;send();};});}
     else{list.innerHTML='';add(greeting,false);if(!role)list.appendChild(chips);}
@@ -33,7 +33,7 @@
   }
   function isLoggedIn(){try{const sess=JSON.parse(sessionStorage.getItem('aivyra-session')||'null');return !!(sess&&sess.access_token);}catch(e){return false;}}
   function requireLogin(){
-    box.style.display='none';
+    box.style.display='none';btn.style.display='block';
     const panel=document.getElementById('loginPanel');
     if(panel){panel.style.display='flex';const em=document.getElementById('loginEmail');if(em)em.focus();}
   }
@@ -219,7 +219,7 @@
   }
   box.querySelector('#msgSend').onclick=send;
   input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-  box.querySelector('#msgClose').onclick=()=>{box.style.display='none';};
-  btn.onclick=()=>{if(currentRole&&!isLoggedIn()){currentRole=null;currentName='AIVYRA AI';title.textContent='AIVYRA AI';input.placeholder='Write a message...';}box.style.display=box.style.display==='none'?'flex':'none';};
-  if(!sessionStorage.getItem('aivyra-welcomed')){sessionStorage.setItem('aivyra-welcomed','1');setTimeout(()=>{box.style.display='flex';const w=document.querySelector('.welcome');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});},1200);}
+  box.querySelector('#msgClose').onclick=()=>{box.style.display='none';btn.style.display='block';};
+  btn.onclick=()=>{if(currentRole&&!isLoggedIn()){currentRole=null;currentName='AIVYRA AI';title.textContent='AIVYRA AI';input.placeholder='Write a message...';}box.style.display=box.style.display==='none'?'flex':'none';btn.style.display=box.style.display==='flex'?'none':'block';};
+  if(!sessionStorage.getItem('aivyra-welcomed')){sessionStorage.setItem('aivyra-welcomed','1');setTimeout(()=>{box.style.display='flex';btn.style.display='none';const w=document.querySelector('.welcome');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});},1200);}
 })();

@@ -833,4 +833,11 @@ footer{padding-bottom:96px}
 #meetings .task-list p.muted,#projects .task-list p.muted{margin:4px 0}
 .pill.inactive{color:#e2e8f0!important;background:rgba(100,116,139,.45)!important;border:1px solid rgba(226,232,240,.65)!important;font-weight:700}
 body.light .pill.inactive{color:#1e293b!important;background:#cbd5e1!important;border-color:#64748b!important}
-.aivyra-chat-fab{right:max(16px,env(safe-area-inset-right))!important;bottom:max(16px,env(safe-area-inset-bottom))!important}
+.aivyra-chat-fab{right:max(22px,env(safe-area-inset-right))!important;bottom:max(22px,env(safe-area-inset-bottom))!important;width:52px;height:52px}
+
+/* FIX 2026-12-15b: FAB/header logo clipping + locked stats */
+.topbar{padding-right:10px;box-sizing:border-box}
+.topbar .header-logo{margin-right:8px;width:42px;height:42px}
+.top-actions{gap:14px;flex-shrink:0}
+@media(max-width:650px){.main{padding-right:18px}.topbar{gap:8px}.crumb{min-width:0;overflow:hidden;text-overflow:ellipsis}.topbar .header-logo{width:38px;height:38px;margin-right:9px}.top-actions{gap:12px}}
+.aivyra-chat-box{right:max(16px,env(safe-area-inset-right))!important}

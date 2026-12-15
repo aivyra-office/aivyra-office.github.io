@@ -137,8 +137,8 @@
   const LOCKED='<p class="muted">🔒 Internal — please log in to view.</p>';
   function renderLocked(){
     tasks=[]; notes=[]; decisions=[];
-    if($('openTasksStat')) $('openTasksStat').textContent='—';
-    if($('completedStat')) $('completedStat').textContent='—';
+    if($('openTasksStat')) $('openTasksStat').textContent='🔒';
+    if($('completedStat')) $('completedStat').textContent='🔒';
     if($('taskList')) $('taskList').innerHTML=LOCKED;
     if($('noteList')) $('noteList').innerHTML=LOCKED;
     if($('decisionList')) $('decisionList').innerHTML=LOCKED;
