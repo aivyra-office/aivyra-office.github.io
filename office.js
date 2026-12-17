@@ -21,6 +21,7 @@
   // except anyone on Vacation stays Vacation.
   const STATUS={
     officeHours:{start:10,end:20,timezone:'Asia/Qatar'},
+    holidays:{'2026-12-18':'Qatar National Day'},
     employees:{
       'Ms Sara':'Active',
       'Ms Nora':'Active',
@@ -35,12 +36,35 @@
       'Project Management':'Active'
     }
   };
+  function qatarDate(){
+    try{ return new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:STATUS.officeHours.timezone}).format(new Date()); }
+    catch(e){ return ''; }
+  }
+  function holidayToday(){ return STATUS.holidays[qatarDate()]||null; }
   function officeOpenNow(){
+    if(holidayToday()) return false;
     try{
       const parts=new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:STATUS.officeHours.timezone}).formatToParts(new Date());
       const h=parseInt((parts.find(p=>p.type==='hour')||{}).value,10)%24;
       return h>=STATUS.officeHours.start && h<STATUS.officeHours.end;
     }catch(e){ return true; }
+  }
+  function applyHolidayNotice(){
+    const today=qatarDate();
+    let msg='';
+    if(STATUS.holidays[today]) msg='Office Notice: AIVYRA is closed today, 18 December 2026, for Qatar National Day. Our team is offline and will return on the next working day.';
+    else if(today==='2026-12-17') msg='Office Notice: AIVYRA will be closed tomorrow, 18 December 2026, for Qatar National Day. Our team will be offline.';
+    let bar=document.getElementById('holidayNotice');
+    if(!msg){ if(bar) bar.remove(); return; }
+    if(!bar){
+      bar=document.createElement('div'); bar.id='holidayNotice';
+      bar.setAttribute('role','status');
+      bar.style.cssText='margin:14px auto;max-width:1100px;padding:12px 16px;border:1px solid rgba(232,199,102,.55);border-radius:12px;background:rgba(232,199,102,.12);color:inherit;text-align:center;font-weight:700;line-height:1.5';
+      const header=document.querySelector('header.topbar');
+      if(header&&header.parentNode) header.parentNode.insertBefore(bar,header.nextSibling);
+      else document.body.insertBefore(bar,document.body.firstChild);
+    }
+    bar.textContent=msg;
   }
   function applyStatus(){
     if(!document.getElementById('statusPillCss')){
@@ -66,8 +90,8 @@
       if(badge&&name) setBadge(badge,STATUS.employees[name.trim()]||'Active');
     });
   }
-  applyStatus();
-  setInterval(applyStatus,60000);
+  applyStatus(); applyHolidayNotice();
+  setInterval(function(){applyStatus();applyHolidayNotice();},60000);
 
   let tasks=[],notes=[],decisions=[];
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
