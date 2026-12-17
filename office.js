@@ -23,8 +23,8 @@
     officeHours:{start:10,end:20,timezone:'Asia/Qatar'},
     holidays:{'2026-12-18':'Qatar National Day'},
     employees:{
-      'Ms Sara':'Active',
       'Ms Nahida':'Active',
+      'Ms Nora':'Active',
       'Mr Araf':'Active',
       'Ms Zara':'Active',
       'Mr Anveer':'Active'
@@ -95,7 +95,7 @@
 
   let tasks=[],notes=[],decisions=[];
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-  const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nahida (CEO)','Ms. AURA':'Ms Nahida','Ms Nora (CEO)':'Ms Nahida (CEO)','Ms Nora':'Ms Nahida','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Zara','Ms Jara':'Ms Zara','Mr. NEXUS':'Mr Anveer','MD আল-আমীন':'Mr Hasan Alamin (MD)'};
+  const NAMES={'Ms. NOVA (ED)':'Ms Nahida (ED)','Ms. NOVA':'Ms Nahida','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Ms Sara (ED)':'Ms Nahida (ED)','Ms Sara':'Ms Nahida','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Zara','Ms Jara':'Ms Zara','Mr. NEXUS':'Mr Anveer','MD আল-আমীন':'Mr Hasan Alamin (MD)'};
   function renderStats(){
     const open=tasks.filter(t=>t.status!=='Done').length;
     const done=tasks.filter(t=>t.status==='Done').length;
@@ -105,13 +105,13 @@
   }
   function renderTasks(){
     const el=$('taskList'); if(!el) return;
-    el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check" style="color:#1db954;font-weight:900;text-align:center">'+(t.status==='Done'?'✓':'')+'</span><div><b>'+esc(String(t.title).replace(/Ms Nora/g,'Ms Nahida'))+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
+    el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check" style="color:#1db954;font-weight:900;text-align:center">'+(t.status==='Done'?'✓':'')+'</span><div><b>'+esc(String(t.title).replace(/Ms Sara/g,'Ms Nahida'))+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
   }
 
   const DESKS=[
     {name:'Mr Hasan Alamin',role:'Managing Director (MD)',color:'#e8c766',match:['Mr Hasan Alamin (MD)','Mr Hasan Alamin']},
-    {name:'Ms Sara',role:'Executive Director (ED)',color:'#1db954',match:['Ms Sara (ED)','Ms Sara']},
-    {name:'Ms Nahida',role:'Chief Executive Officer (CEO)',color:'#a52a3a',match:['Ms Nahida (CEO)','Ms Nahida']},
+    {name:'Ms Nahida',role:'Executive Director (ED)',color:'#1db954',match:['Ms Nahida (ED)','Ms Nahida']},
+    {name:'Ms Nora',role:'Chief Executive Officer (CEO)',color:'#a52a3a',match:['Ms Nora (CEO)','Ms Nora']},
     {name:'Mr Araf',role:'Project Manager',color:'#8b5cf6',match:['Mr Araf']},
     {name:'Ms Zara',role:'UI/UX Designer',color:'#ec4899',match:['Ms Zara']},
     {name:'Mr Anveer',role:'Full-Stack Developer',color:'#3b82f6',match:['Mr Anveer']}
@@ -135,7 +135,7 @@
     });
   }
   const DECISIONS={'সব কাজ ফ্রি টুলসে হবে, কোনো টাকা বিনিয়োগ নয়':'All work on free tools, no money invested','Human-led Agentic AI: MD সিদ্ধান্ত, ED বাস্তবায়ন':'Human-led Agentic AI: MD decides, ED executes'};
-  const PEOPLE=['Mr Hasan Alamin','Ms Sara','Ms Nahida','Mr Araf','Ms Zara','Mr Anveer','MD','ED','CEO'];
+  const PEOPLE=['Mr Hasan Alamin','Ms Nahida','Ms Nora','Mr Araf','Ms Zara','Mr Anveer','MD','ED','CEO'];
   function attendees(text){
     const found=PEOPLE.filter(p=>text.indexOf(p)>-1);
     return found.length?found.join(', '):'Team meeting';
@@ -149,7 +149,7 @@
     const q=(($('meetingSearch')||{}).value||'').trim().toLowerCase();
     const shown=q?rows.filter(n=>String(n.text).toLowerCase().indexOf(q)>-1||fmtDate(n.created_at).toLowerCase().indexOf(q)>-1):rows;
     el.innerHTML=shown.length?shown.map(n=>{
-      const text=(DECISIONS[n.text]||n.text).replace(/Ms Nora/g,'Ms Nahida');
+      const text=(DECISIONS[n.text]||n.text).replace(/Ms Sara/g,'Ms Nahida');
       const meta=fmtDate(n.created_at)+(isNote?' · Attendees: '+attendees(String(n.text)):'');
       return '<div class="task-row"><div><b>'+esc(text)+'</b><small>'+esc(meta)+'</small></div></div>';
     }).join(''):'<p class="muted">'+(q?'No matches found.':empty)+'</p>';

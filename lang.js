@@ -14,7 +14,7 @@
     'Development':'ডেভেলপমেন্ট','Web apps, code & integrations':'ওয়েব অ্যাপ, কোড ও ইন্টিগ্রেশন',
     'Design Studio':'ডিজাইন স্টুডিও','UI, branding & creative work':'UI, ব্র্যান্ডিং ও সৃজনশীল কাজ',
     'Project Management':'প্রজেক্ট ব্যবস্থাপনা','Tasks, planning & delivery':'কাজ, পরিকল্পনা ও ডেলিভারি',
-    'Employee Profiles':'কর্মীদের প্রোফাইল','💬 Message Ms Sara ▸':'💬 Ms Sara-কে মেসেজ ▸','💬 Message Ms Nahida ▸':'💬 Ms Nahida-কে মেসেজ ▸','💬 Message Mr Araf ▸':'💬 Mr Araf-কে মেসেজ ▸','💬 Message Ms Zara ▸':'💬 Ms Zara-কে মেসেজ ▸','💬 Message Mr Anveer ▸':'💬 Mr Anveer-কে মেসেজ ▸','Active':'সক্রিয়','Inactive':'নিষ্ক্রিয়','Vacation':'ছুটিতে',
+    'Employee Profiles':'কর্মীদের প্রোফাইল','💬 Message Ms Nahida ▸':'💬 Ms Nahida-কে মেসেজ ▸','💬 Message Ms Nora ▸':'💬 Ms Nora-কে মেসেজ ▸','💬 Message Mr Araf ▸':'💬 Mr Araf-কে মেসেজ ▸','💬 Message Ms Zara ▸':'💬 Ms Zara-কে মেসেজ ▸','💬 Message Mr Anveer ▸':'💬 Mr Anveer-কে মেসেজ ▸','Active':'সক্রিয়','Inactive':'নিষ্ক্রিয়','Vacation':'ছুটিতে',
     'Executive Director':'নির্বাহী পরিচালক','Chief Executive Officer':'প্রধান নির্বাহী কর্মকর্তা',
     'Project Manager':'প্রজেক্ট ম্যানেজার','UI/UX Designer':'UI/UX ডিজাইনার','Full-Stack Developer':'ফুল-স্ট্যাক ডেভেলপার',
     'Managing Director (MD)':'ব্যবস্থাপনা পরিচালক (MD)','Executive Director (ED)':'নির্বাহী পরিচালক (ED)',
