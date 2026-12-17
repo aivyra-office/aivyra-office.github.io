@@ -40,7 +40,7 @@
   function updateTeamHints(){
     const logged=isLoggedIn();
     document.querySelectorAll('.profile-card[data-chat-role] .profile-hint').forEach(function(h){
-      if(!h.dataset.name){const m=h.textContent.match(/Message (.+?)\s*▸/)||h.textContent.match(/(Ms Sara|Ms Nora|Mr Araf|Ms Zara|Mr Anveer)/);if(m)h.dataset.name=m[1];}
+      if(!h.dataset.name){const m=h.textContent.match(/Message (.+?)\s*▸/)||h.textContent.match(/(Ms Sara|Ms Nahida|Mr Araf|Ms Zara|Mr Anveer)/);if(m)h.dataset.name=m[1];}
       const name=h.dataset.name||'';
       const bn=document.documentElement.lang==='bn'||localStorage.getItem('aivyra-lang')==='bn';
       h.textContent=logged?('💬 Message '+name+' ▸'):(bn?'🔒 লগইন করে মেসেজ করুন':'🔒 Login to message '+name);
@@ -127,7 +127,7 @@
     return t||'ঠিক আছে, MD Sir।';
   }
 
-  const TEAM={sara:{name:'Ms Sara',title:'Executive Director (ED)',owner:'Ms Sara (ED)',duty:'অফিস পরিচালনা ও MD Sir-এর নির্দেশ বাস্তবায়ন'},nora:{name:'Ms Nora',title:'Chief Executive Officer (CEO)',owner:'Ms Nora (CEO)',duty:'টিমের কাজের তদারকি ও প্রজেক্ট এগিয়ে নেওয়া'},araf:{name:'Mr Araf',title:'Project Manager',owner:'Mr Araf',duty:'প্রজেক্ট পরিকল্পনা ও কাজের অগ্রগতি দেখা'},jara:{name:'Ms Zara',title:'UI/UX Designer',owner:'Ms Zara',duty:'ওয়েবসাইট ও অ্যাপের ডিজাইন'},anveer:{name:'Mr Anveer',title:'Full-Stack Developer',owner:'Mr Anveer',duty:'ওয়েবসাইট, অ্যাপ ও ডেটাবেস তৈরি'}};
+  const TEAM={sara:{name:'Ms Sara',title:'Executive Director (ED)',owner:'Ms Sara (ED)',duty:'অফিস পরিচালনা ও MD Sir-এর নির্দেশ বাস্তবায়ন'},nora:{name:'Ms Nahida',title:'Chief Executive Officer (CEO)',owner:'Ms Nahida (CEO)',legacy:['Ms Nora (CEO)','Ms Nora'],duty:'টিমের কাজের তদারকি ও প্রজেক্ট এগিয়ে নেওয়া'},araf:{name:'Mr Araf',title:'Project Manager',owner:'Mr Araf',duty:'প্রজেক্ট পরিকল্পনা ও কাজের অগ্রগতি দেখা'},jara:{name:'Ms Zara',title:'UI/UX Designer',owner:'Ms Zara',duty:'ওয়েবসাইট ও অ্যাপের ডিজাইন'},anveer:{name:'Mr Anveer',title:'Full-Stack Developer',owner:'Mr Anveer',duty:'ওয়েবসাইট, অ্যাপ ও ডেটাবেস তৈরি'}};
   const RATES='Basic Website BDT 15,000 / QAR 450 / USD 125 থেকে, Business Website BDT 30,000 / QAR 900 / USD 250 থেকে, Dashboard/Web App BDT 60,000 / QAR 1,800 / USD 500 থেকে, AI Chatbot BDT 25,000 / QAR 750 / USD 210 থেকে, Monthly Maintenance BDT 5,000 / QAR 150 / USD 40। চূড়ান্ত দাম প্রজেক্ট অনুযায়ী Mr. Hasan Alamin মহোদয় নিশ্চিত করবেন।';
   function sess(){try{return JSON.parse(sessionStorage.getItem('aivyra-session')||'null');}catch(e){return null;}}
   async function sb(path,method,body,auth){
@@ -140,7 +140,7 @@
     const tasks=await sb('aivyra_tasks?select=*&order=id.asc','GET',null,true);
     const me=TEAM[currentRole];
     if(kind==='mine'){
-      const mine=tasks.filter(t=>t.status!=='Done'&&(t.owner===me.owner||t.owner===me.name));
+      const mine=tasks.filter(t=>t.status!=='Done'&&(t.owner===me.owner||t.owner===me.name||(me.legacy||[]).includes(t.owner)));
       return mine.length?('MD Sir, আমার বাকি কাজ '+mine.length+'টি: '+mine.slice(0,3).map(t=>t.title).join('; ')+(mine.length>3?'। আরও আছে।':'।')):'MD Sir, আমার কোনো বাকি কাজ নেই।';
     }
     const open=tasks.filter(t=>t.status!=='Done').length, done=tasks.filter(t=>t.status==='Done').length;
@@ -159,7 +159,7 @@
       if(/(রেট|দাম|price|rate|cost)/i.test(t)) return RATES;
     } else {
       if(/(রেট|দাম|price|rate|cost|কত টাকা)/i.test(t)) return RATES;
-      if(/(টিম|team|কে কে|কর্মী)/i.test(t)) return 'আমাদের টিম: Ms Sara (ED), Ms Nora (CEO), Mr Araf (Project Manager), Ms Zara (UI/UX Designer), Mr Anveer (Full-Stack Developer)।';
+      if(/(টিম|team|কে কে|কর্মী)/i.test(t)) return 'আমাদের টিম: Ms Sara (ED), Ms Nahida (CEO), Mr Araf (Project Manager), Ms Zara (UI/UX Designer), Mr Anveer (Full-Stack Developer)।';
       if(/(মালিক|owner|md কে|who is.*md)/i.test(t)) return 'AIVYRA-র মালিক ও MD হলেন Mr. Hasan Alamin মহোদয়, আর Ms Sara হলেন ED।';
       if(/(সার্ভিস|service|কী কী কাজ|কি কি কাজ|what.*offer)/i.test(t)) return 'আমরা ওয়েবসাইট, অ্যাপ্লিকেশন ও পারসোনাল বা অফিসিয়াল AI অ্যাসিস্ট্যান্ট বানাই। কোনটা লাগবে বলুন, রেট জানিয়ে দিচ্ছি।';
     }
@@ -181,7 +181,7 @@
       const doneM=currentRole&&v.match(/^(?:সম্পন্ন|done)\s*[:：]\s*(.+)$/i);
       if(doneM){
         const tasks=await sb('aivyra_tasks?select=*&order=id.asc','GET',null,true);const me=TEAM[currentRole];
-        const hit=tasks.find(t=>t.status!=='Done'&&(t.owner===me.owner||t.owner===me.name)&&t.title.toLowerCase().includes(doneM[1].trim().toLowerCase()));
+        const hit=tasks.find(t=>t.status!=='Done'&&(t.owner===me.owner||t.owner===me.name||(me.legacy||[]).includes(t.owner))&&t.title.toLowerCase().includes(doneM[1].trim().toLowerCase()));
         if(!hit){add('MD Sir, এই নামে আমার বাকি কাজ পাইনি।',false);return;}
         await sb('aivyra_tasks?id=eq.'+hit.id,'PATCH',{status:'Done'},true);add('✅ সম্পন্ন হিসেবে সেভ হয়েছে, MD Sir।',false);if(window.aivyraReloadBoard)window.aivyraReloadBoard();return;
       }
@@ -197,7 +197,7 @@
     if(currentRole&&!skipSave&&isWorkAssignment(v)){
       let sess=null; try{sess=JSON.parse(sessionStorage.getItem('aivyra-session')||'null');}catch(e){}
       if(sess&&sess.access_token){
-        const owners={sara:'Ms Sara (ED)',nora:'Ms Nora (CEO)',araf:'Mr Araf',jara:'Ms Zara',anveer:'Mr Anveer'};
+        const owners={sara:'Ms Sara (ED)',nora:'Ms Nahida (CEO)',araf:'Mr Araf',jara:'Ms Zara',anveer:'Mr Anveer'};
         try{
           const tr=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_tasks',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer '+sess.access_token,'Prefer':'return=representation'},body:JSON.stringify({title:v.slice(0,300),owner:owners[currentRole]||currentName,status:'Planned'})});
           if(tr.ok){savedNote='✅ Saved to Project Board under '+currentName+' (pending).'; if(window.aivyraReloadBoard)window.aivyraReloadBoard();}
@@ -210,10 +210,10 @@
       const hist=Array.from(list.querySelectorAll('.msg-me,.msg-ai')).slice(-7,-1).map(e=>(e.className==='msg-me'?'MD: ':'You: ')+e.textContent.trim()).join(' | ');
       const now=qatarNow(); const hour=parseInt(now)||12; const isDay=hour>=5&&hour<19;
       const common=' Answer ONLY what was asked, in his language, correct Bengali spelling (হ্যাঁ not হ্যা). Short: 1-2 sentences max, no lecture, no list, never repeat the same point or add unrelated lines. Use conversation history to answer follow-ups sensibly; never reply just হ্যাঁ to a what/why question. Current Qatar time '+now+' ('+(isDay?'daytime':'night')+'): greeting must match time — never say শুভ রাত্রি/good night in daytime; if he says rest in daytime, just acknowledge rest. NEVER give salam first; reply to salam only if he gave salam first. After goodbye, only say bye, no new greeting or how-are-you. History: '+hist+' Latest: ';
-      const instr=currentRole?('[Instruction: You are '+TEAM[currentRole].name+', '+TEAM[currentRole].title+' at AIVYRA. Your duty: '+TEAM[currentRole].duty+'. Team: Ms Sara ED, Ms Nora CEO, Mr Araf Project Manager, Ms Zara UI/UX Designer, Mr Anveer Full-Stack Developer. Rates if asked: '+RATES+' Meeting rules: name+purpose+date/time within 10am-8pm Qatar, never personal number, MD approval only. Logged-in user is Mr. Hasan Alamin মহোদয়, MD Sir and owner; Ms Sara is ED; know your own role and Ms Sara. Address him only as MD Sir, or Bengali exactly Mr. Hasan Alamin মহোদয়. ONE sentence, max 20 words.'+common+v):('[Instruction: You are AIVYRA messenger AI. Owner is Mr. Hasan Alamin মহোদয় (MD Sir), Ms Sara is ED.'+common+v+']');
+      const instr=currentRole?('[Instruction: You are '+TEAM[currentRole].name+', '+TEAM[currentRole].title+' at AIVYRA. Your duty: '+TEAM[currentRole].duty+'. Team: Ms Sara ED, Ms Nahida CEO, Mr Araf Project Manager, Ms Zara UI/UX Designer, Mr Anveer Full-Stack Developer. Rates if asked: '+RATES+' Meeting rules: name+purpose+date/time within 10am-8pm Qatar, never personal number, MD approval only. Logged-in user is Mr. Hasan Alamin মহোদয়, MD Sir and owner; Ms Sara is ED; know your own role and Ms Sara. Address him only as MD Sir, or Bengali exactly Mr. Hasan Alamin মহোদয়. ONE sentence, max 20 words.'+common+v):('[Instruction: You are AIVYRA messenger AI. Owner is Mr. Hasan Alamin মহোদয় (MD Sir), Ms Sara is ED.'+common+v+']');
       const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify(currentRole?{message:instr,role:currentRole}:{message:instr})});
       const data=await r.json();
-      let replyText=data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।';replyText=currentRole?cleanTeamReply(replyText,v).slice(0,220):cleanGenericReply(replyText,v).slice(0,400);list.lastChild.innerHTML=fmt(replyText+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
+      let replyText=(data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।').replace(/Ms Nora/g,'Ms Nahida');replyText=currentRole?cleanTeamReply(replyText,v).slice(0,220):cleanGenericReply(replyText,v).slice(0,400);list.lastChild.innerHTML=fmt(replyText+(savedNote?'\n\n'+savedNote:''));if(!currentRole)fetch('https://rtevxoywkcvbprafkhxr.supabase.co/rest/v1/aivyra_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v,reply:data.reply||''})}).catch(()=>{});
     }catch(e){ list.lastChild.textContent='দুঃখিত, সংযোগে সমস্যা হচ্ছে।'; }
     list.scrollTop=list.scrollHeight;
   }

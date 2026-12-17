@@ -6,7 +6,7 @@
 - Website: https://aivyra-office.github.io/
 - Managing Director: Mr Hasan Alamin (MD)
 - Executive Director: Ms Sara
-- CEO: Ms Nora
+- CEO: Ms Nahida
 - Project Manager: Mr Araf
 - UI/UX Designer: Ms Zara
 - Full-Stack Developer: Mr Anveer
