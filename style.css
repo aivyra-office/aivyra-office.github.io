@@ -841,3 +841,17 @@ body.light .pill.inactive{color:#1e293b!important;background:#cbd5e1!important;b
 .top-actions{gap:14px;flex-shrink:0}
 @media(max-width:650px){.main{padding-right:18px}.topbar{gap:8px}.crumb{min-width:0;overflow:hidden;text-overflow:ellipsis}.topbar .header-logo{width:38px;height:38px;margin-right:9px}.top-actions{gap:12px}}
 .aivyra-chat-box{right:max(16px,env(safe-area-inset-right))!important}
+
+/* FIX 2026-12-19: full office name visible in phone header */
+@media(max-width:650px){
+  .topbar{gap:6px}
+  .menu-btn{flex-shrink:0;padding:4px 8px!important}
+  .crumb{flex:1 1 auto;min-width:0;font-size:clamp(11.5px,3.6vw,14px)!important;letter-spacing:0!important;text-overflow:clip}
+  .crumb>span:first-child{font-size:clamp(15px,4.8vw,20px)!important;padding:0!important}
+  .top-actions{gap:8px}
+  .topbar .header-logo{width:36px;height:36px;margin-right:7px}
+  .brand-row{gap:10px}
+  .brand b{letter-spacing:1px}
+  .brand small{letter-spacing:1px;white-space:nowrap}
+  .lang-toggle button{padding:7px 7px}
+}
